@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #87CEFA;
+}
+
+.container {
+  background-color: white;
+  padding: 5vw;
+  border-radius: 12px;
+  text-align: center;
+  width: 80%;
+}
+
+#title {
+  font-size: 5vw;
+  margin-bottom: 25px;
+}
+
+#clock {
+  font-size: 10vw;
+}
+
+/* PC用サイズ調整 */
+@media (min-width: 480px) {
+  body {
+    background-color: aliceblue;
+  }
+  #title {
+    font-size: 28px;
+  }
+  #clock {
+    font-size: 60px;
+  }
+}
