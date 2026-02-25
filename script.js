@@ -1,4 +1,9 @@
 const clock = document.getElementById("clock");
+
+const formatDate = (date) => {
+  return ("0" + date).slice(-2);
+};
+
 function updateTime() {
  const now = new Date();
 // 年・月・日
@@ -11,11 +16,16 @@ function updateTime() {
   let seconds = now.getSeconds();
 
   // 2桁表示
-  month = month < 10 ? "0" + month : month;
-  day = day < 10 ? "0" + day : day;
-  hours = hours < 10 ? "0" + hours : hours;
-  minutes = minutes < 10 ? "0" + minutes : minutes;
-  seconds = seconds < 10 ? "0" + seconds : seconds;
+  // month = month < 10 ? "0" + month : month;
+  // day = day < 10 ? "0" + day : day;
+  // hours = hours < 10 ? "0" + hours : hours;
+  // minutes = minutes < 10 ? "0" + minutes : minutes;
+  // seconds = seconds < 10 ? "0" + seconds : seconds;
+  month = formatDate(month);
+  day = formatDate(day);
+  hours = formatDate(hours);
+  minutes = formatDate(minutes);
+  seconds = formatDate(seconds);
 
   // 日付と時間を配列にする
 //   const dateArray = [year, month, day];
@@ -23,9 +33,10 @@ function updateTime() {
 //   const dateString = dateArray.join("-");
 //   const timeString = timeArray.join(":");
 //   const result = dateString + " " + timeString;
-    const result =
-    year + "-" + month + "-" + day + " " +
-    hours + ":" + minutes + ":" + seconds;
+    // const result =
+    // year + "-" + month + "-" + day + " " +
+    // hours + ":" + minutes + ":" + seconds;
+    const result = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
     clock.innerHTML = result;
 }
 setInterval(updateTime, 1000);
@@ -36,7 +47,7 @@ updateTime();
 // 誕生日カウントダウン
 function birthdayCountdown() {
 
-  const today = new Date();
+  const today = new Date(new Date().toDateString());
 
   const birthMonth = 2;
   const birthDay = 26;
