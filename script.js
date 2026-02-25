@@ -31,3 +31,34 @@ function updateTime() {
 setInterval(updateTime, 1000);
 
 updateTime();
+
+
+// 誕生日カウントダウン
+function birthdayCountdown() {
+
+  const today = new Date();
+
+  const birthMonth = 2;
+  const birthDay = 26;
+
+  let birthday = new Date(today.getFullYear(), birthMonth - 1, birthDay);
+
+  if (today > birthday) {
+    birthday = new Date(today.getFullYear() + 1, birthMonth - 1, birthDay);
+  }
+
+  const diff = birthday - today;
+  const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+  console.log(daysLeft);
+  const birthdayText = document.getElementById("birthday");
+
+  // 誕生日当日にメッセージを表示(追加機能)
+  if (daysLeft === 0) {
+    birthdayText.innerHTML = "Happy Birthday !!";
+  } else {
+    birthdayText.innerHTML = "誕生日まであと " + daysLeft + " 日";
+  }
+}
+
+birthdayCountdown();
+
